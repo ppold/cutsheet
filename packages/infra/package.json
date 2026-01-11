@@ -1,0 +1,16 @@
+{
+  "name": "@cutsheet/infra",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./cloudflare-access": "./src/cloudflare-access.ts",
+    "./rate-limiting-rule": "./src/rate-limiting-rule.ts"
+  },
+  "dependencies": {
+    "alchemy": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}

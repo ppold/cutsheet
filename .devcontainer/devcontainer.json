@@ -1,0 +1,53 @@
+{
+  "name": "${localWorkspaceFolderBasename} Development",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/rust:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.vscode-typescript-next",
+        "typescriptteam.native-preview",
+        "oven.bun-vscode",
+        "biomejs.biome",
+        "sst-dev.opencode",
+        "rioj7.command-variable",
+        "anthropic.claude-code"
+      ],
+      "settings": {
+        "remote.autoForwardPorts": false,
+        "typescript.experimental.useTsgo": true,
+        "editor.defaultFormatter": "biomejs.biome",
+        "[typescript]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[typescriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[javascript]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[javascriptreact]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[json]": { "editor.defaultFormatter": "biomejs.biome" },
+        "[jsonc]": { "editor.defaultFormatter": "biomejs.biome" }
+      }
+    }
+  },
+  "initializeCommand": ".devcontainer/scripts/initialize.sh",
+  "forwardPorts": [7654, 4983, 5173],
+  "mounts": [
+    "source=${localEnv:HOME}/.local/share/opencode/auth.json,target=/tmp/host-opencode-auth.json,type=bind,consistency=cached,readonly",
+    "source=${localEnv:HOME}/.local/state/opencode/kv.json,target=/tmp/host-opencode-kv.json,type=bind,consistency=cached,readonly",
+    "source=${localEnv:HOME}/.local/state/opencode/model.json,target=/tmp/host-opencode-model.json,type=bind,consistency=cached,readonly",
+    "source=${localEnv:HOME}/.config/opencode,target=/tmp/host-opencode-config,type=bind,consistency=cached,readonly",
+    "source=${localEnv:HOME}/.alchemy/config-${localWorkspaceFolderBasename}-only.json,target=/tmp/host-alchemy-config.json,type=bind,consistency=cached,readonly",
+    "source=${localEnv:HOME}/.alchemy/credentials/${localWorkspaceFolderBasename}/cloudflare.json,target=/tmp/host-alchemy-cloudflare.json,type=bind,consistency=cached,readonly",
+    "source=${localWorkspaceFolder}/.devcontainer/opencode-data,target=/home/vscode/.local/share/opencode,type=bind,consistency=cached"
+  ],
+  "containerEnv": {
+    "TERM": "xterm-256color",
+    "COLORTERM": "truecolor",
+    "HOST_WORKSPACE_PATH": "${localWorkspaceFolder}"
+  },
+  "postCreateCommand": ".devcontainer/scripts/post-create.sh",
+  "postStartCommand": ".devcontainer/scripts/post-start.sh",
+  "remoteUser": "vscode"
+}

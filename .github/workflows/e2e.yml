@@ -1,0 +1,72 @@
+name: E2E Tests
+
+on:
+  pull_request:
+    paths:
+      - 'apps/**'
+      - 'packages/**'
+      - 'bun.lock'
+      - '.github/workflows/e2e.yml'
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: E2E Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    # E2E disabled - only deploy runs
+    if: false
+
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ${{ github.event.repository.name }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          install-playwright: 'true'
+
+      - name: Run E2E tests
+        run: bun run test:e2e
+        env:
+          CI: true
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/${{ github.event.repository.name }}
+          ALCHEMY_STAGE: e2e-${{ github.run_id }}-${{ github.run_attempt }}
+          ALCHEMY_PASSWORD: e2e-test-alchemy-password-32chars
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          BETTER_AUTH_SECRET: e2e-test-secret-key-minimum-32-chars
+          ANTHROPIC_API_KEY: test-api-key
+
+      - name: Cleanup E2E resources
+        if: always()
+        run: bun run destroy --stage e2e-${{ github.run_id }}-${{ github.run_attempt }}
+        env:
+          ALCHEMY_PASSWORD: e2e-test-alchemy-password-32chars
+          ALCHEMY_CI_STATE_STORE_CHECK: "false"
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/${{ github.event.repository.name }}
+
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-results-${{ github.run_id }}
+          path: |
+            apps/web/e2e/playwright-report/
+            apps/web/e2e/test-results/
+          retention-days: 1

@@ -1,0 +1,59 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".output/**", "lib/**"]
+    },
+    "test": {
+      "dependsOn": ["@cutsheet/testing#build"],
+      "outputs": [],
+      "inputs": [
+        "src/**",
+        "test/**",
+        "**/*.test.{ts,tsx}",
+        "vitest.config.*",
+        "tsconfig.json"
+      ],
+      "env": ["NODE_ENV"],
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "TEST_DATABASE_URL",
+        "CI",
+        "RUSTUP_HOME",
+        "CARGO_HOME"
+      ]
+    },
+    "test:unit": {
+      "outputs": [],
+      "inputs": [
+        "src/**",
+        "**/*.test.{ts,tsx}",
+        "vitest.config.*",
+        "tsconfig.json"
+      ],
+      "env": ["NODE_ENV"]
+    },
+    "test:integration": {
+      "dependsOn": ["^build"],
+      "outputs": [],
+      "inputs": ["src/**", "test/**", "vitest.config.*", "tsconfig.json"],
+      "env": ["NODE_ENV"],
+      "passThroughEnv": ["DATABASE_URL", "TEST_DATABASE_URL", "CI"]
+    },
+    "e2e": {
+      "dependsOn": ["build"],
+      "outputs": ["playwright-report/**", "test-results/**"],
+      "passThroughEnv": [
+        "PLAYWRIGHT_*",
+        "E2E_*",
+        "ALCHEMY_*",
+        "DATABASE_URL",
+        "CI"
+      ],
+      "cache": false
+    },
+    "typecheck": {}
+  }
+}

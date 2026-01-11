@@ -1,0 +1,28 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+*.local
+count.txt
+.env
+.nitro
+.tanstack
+.output
+.vinxi
+todos.json
+.wrangler
+.alchemy
+.turbo
+
+# Playwright
+apps/web/e2e/.auth/
+apps/web/e2e/test-results/
+apps/web/e2e/blob-report/
+apps/web/playwright-report/
+
+# Devcontainer
+.devcontainer/opencode-data/
+
+# Build artifacts
+apps/web/stats.html
+apps/web/dev-dist/

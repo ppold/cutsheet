@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "vite/client",
+      "@cloudflare/workers-types",
+      "node",
+      "@testing-library/jest-dom"
+    ]
+  },
+  "references": [{ "path": "./tsconfig.sw.json" }]
+}

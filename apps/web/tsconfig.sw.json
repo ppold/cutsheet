@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "lib": [],
+    "types": ["types-serviceworker", "types-serviceworker/lib/workbox"]
+  },
+  "include": ["src/sw.ts"]
+}

@@ -1,0 +1,283 @@
+/*
+ * Design Tokens
+ * Centralized design system values for consistent theming
+ */
+
+/* ============================================
+   Spacing & Layout
+   ============================================ */
+:root {
+  /* Layout */
+  --header-height: 3.5rem;
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --radius: 0.5rem;
+
+  /* Semantic Spacing */
+  --spacing-section: 4rem;
+  --spacing-section-sm: 2.5rem;
+  --spacing-element: 1.5rem;
+  --spacing-element-sm: 1rem;
+  --spacing-inline: 0.5rem;
+  --spacing-inline-sm: 0.25rem;
+
+  /* Component Spacing */
+  --spacing-card-padding: 1.5rem;
+  --spacing-card-gap: 1rem;
+  --spacing-page-gutter: clamp(1rem, 4vw, 3rem);
+
+  /* Interaction */
+  --ring-width: 3px;
+  --swipe-threshold: 80px;
+  --swipe-max: 120px;
+}
+
+/* ============================================
+   Typography Scale
+   ============================================ */
+:root {
+  /* Display - Hero/Marketing */
+  --text-display: 3rem;
+  --text-display-line-height: 1;
+  --text-display-font-weight: 800;
+  --text-display-letter-spacing: -0.025em;
+
+  /* Headings */
+  --text-h1: 2.25rem;
+  --text-h1-line-height: 1.15;
+  --text-h1-font-weight: 700;
+  --text-h1-letter-spacing: -0.02em;
+
+  --text-h2: 1.875rem;
+  --text-h2-line-height: 1.25;
+  --text-h2-font-weight: 700;
+
+  --text-h3: 1.5rem;
+  --text-h3-line-height: 1.3;
+  --text-h3-font-weight: 600;
+
+  --text-h4: 1.25rem;
+  --text-h4-line-height: 1.4;
+  --text-h4-font-weight: 600;
+
+  /* Body */
+  --text-body-lg: 1.125rem;
+  --text-body-lg-line-height: 1.7;
+
+  --text-body: 1rem;
+  --text-body-line-height: 1.6;
+
+  --text-body-sm: 0.875rem;
+  --text-body-sm-line-height: 1.5;
+
+  /* Caption/Small */
+  --text-caption: 0.75rem;
+  --text-caption-line-height: 1.4;
+  --text-caption-letter-spacing: 0.01em;
+}
+
+/* ============================================
+   Animation & Motion
+   ============================================ */
+:root {
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --typing-dot-delay: 150ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ============================================
+   Shadows
+   ============================================ */
+:root {
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.06);
+  --shadow-card: 0 2px 8px oklch(0 0 0 / 0.06);
+  --shadow-dropdown: 0 4px 16px oklch(0 0 0 / 0.1);
+  --shadow-modal: 0 8px 32px oklch(0 0 0 / 0.15);
+  --shadow-kbd: inset 0 1px 0 oklch(1 0 0 / 0.1), 0 1px 2px oklch(0 0 0 / 0.04);
+}
+
+/* ============================================
+   Light Theme Colors
+   ============================================ */
+:root {
+  /* Semantic */
+  --overlay: oklch(0 0 0 / 40%);
+  --star: oklch(0.795 0.184 86.047);
+  --star-foreground: oklch(0.985 0 0);
+
+  /* Core */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+
+  /* Surfaces */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Brand */
+  --primary: oklch(0.52 0.209 17.087);
+  --primary-foreground: oklch(0.985 0.003 247.858);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+
+  /* Neutral */
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.3 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  /*
+   * Status Colors - Light Mode
+   * 
+   * Three-tier semantic token architecture:
+   * 1. Base tokens (--{color}): Solid buttons, high-emphasis actions (4.5:1+ contrast)
+   * 2. Muted tokens (--{color}-muted): Badges, pills, subtle backgrounds (7:1+ contrast)
+   * 3. Text-only (--{color}-muted-foreground): Destructive menu items, inline text (5:1+ contrast)
+   * 
+   * Examples:
+   * - <Button variant="destructive"> uses --destructive + --destructive-foreground
+   * - <Badge variant="success"> uses --success-muted + --success-muted-foreground
+   * - <DropdownMenuItem variant="destructive"> uses --destructive-muted-foreground
+   * 
+   * Design rationale: See docs/design-system/color-tokens.md
+   * Visual reference: http://localhost:3000/dev/colors
+   */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-muted: oklch(0.97 0.02 27);
+  --destructive-muted-foreground: oklch(0.45 0.22 27);
+
+  --success: oklch(0.627 0.194 145.312);
+  --success-foreground: oklch(0.985 0 0);
+  --success-muted: oklch(0.94 0.06 142);
+  --success-muted-foreground: oklch(0.4 0.15 142);
+
+  --warning: oklch(0.769 0.188 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+  --warning-muted: oklch(0.97 0.04 70);
+  --warning-muted-foreground: oklch(0.42 0.18 70);
+
+  --info: oklch(0.623 0.214 259.815);
+  --info-foreground: oklch(0.985 0 0);
+  --info-muted: oklch(0.96 0.03 260);
+  --info-muted-foreground: oklch(0.42 0.17 260);
+
+  /* Form */
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.52 0.209 17.087);
+
+  /* Charts */
+  --chart-1: oklch(0.52 0.209 17.087);
+  --chart-2: oklch(0.746 0.16 232.661);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  /* Sidebar */
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.52 0.209 17.087);
+  --sidebar-primary-foreground: oklch(0.985 0.003 247.858);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.52 0.209 17.087);
+}
+
+/* ============================================
+   Dark Theme Colors
+   ============================================ */
+.dark {
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.12);
+  --shadow-sm: 0 1px 3px oklch(0 0 0 / 0.16);
+  --shadow-card: 0 2px 8px oklch(0 0 0 / 0.25);
+  --shadow-dropdown: 0 4px 16px oklch(0 0 0 / 0.35);
+  --shadow-modal: 0 8px 32px oklch(0 0 0 / 0.45);
+  --shadow-kbd: inset 0 1px 0 oklch(1 0 0 / 0.03), 0 1px 2px oklch(0 0 0 / 0.2);
+
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+
+  /* Surfaces */
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* Brand */
+  --primary: oklch(0.52 0.209 17.087);
+  --primary-foreground: oklch(0.985 0.003 247.858);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  /* Neutral */
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  /*
+   * Status Colors - Dark Mode
+   * 
+   * Adjustments for dark mode:
+   * 1. Lighten: +20-30% lightness for visibility on dark backgrounds
+   * 2. Desaturate: -10-15% chroma to prevent visual vibration
+   * 3. Hue shift: Reds → coral (hue 22 vs 27) for reduced eye strain
+   * 
+   * All values maintain WCAG AA contrast (4.5:1+ for text, 3:1+ for UI components).
+   * 
+   * Design rationale: See docs/design-system/color-tokens.md
+   */
+  --destructive: oklch(0.55 0.2 22);
+  --destructive-foreground: oklch(0.985 0 0);
+  --destructive-muted: oklch(0.25 0.08 22);
+  --destructive-muted-foreground: oklch(0.7 0.19 22);
+
+  --success: oklch(0.527 0.154 145.312);
+  --success-foreground: oklch(0.985 0 0);
+  --success-muted: oklch(0.22 0.05 142);
+  --success-muted-foreground: oklch(0.75 0.17 142);
+
+  --warning: oklch(0.669 0.158 70.08);
+  --warning-foreground: oklch(0.145 0 0);
+  --warning-muted: oklch(0.25 0.06 70);
+  --warning-muted-foreground: oklch(0.75 0.16 70);
+
+  --info: oklch(0.523 0.174 259.815);
+  --info-foreground: oklch(0.707 0.165 254);
+  --info-muted: oklch(0.23 0.06 260);
+  --info-muted-foreground: oklch(0.72 0.16 254);
+
+  /* Form */
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.52 0.209 17.087);
+
+  /* Charts */
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.985 0 0);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+
+  /* Sidebar */
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.52 0.209 17.087);
+  --sidebar-primary-foreground: oklch(0.985 0.003 247.858);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.52 0.209 17.087);
+}

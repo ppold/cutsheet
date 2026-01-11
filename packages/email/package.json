@@ -1,0 +1,38 @@
+{
+  "name": "@cutsheet/email",
+  "version": "0.0.1",
+  "type": "module",
+  "exports": {
+    "./templates/*": "./src/templates/*.tsx",
+    "./render": "./src/render.ts",
+    "./worker": "./src/worker.ts"
+  },
+  "scripts": {
+    "preview": "email dev --dir src/templates",
+    "typecheck": "tsgo --noEmit"
+  },
+  "dependencies": {
+    "@cutsheet/design-tokens": "workspace:*",
+    "@react-email/body": "^0.2.1",
+    "@react-email/button": "^0.2.1",
+    "@react-email/container": "^0.0.16",
+    "@react-email/head": "^0.0.13",
+    "@react-email/heading": "^0.0.16",
+    "@react-email/hr": "^0.0.12",
+    "@react-email/html": "^0.0.12",
+    "@react-email/preview": "^0.0.14",
+    "@react-email/section": "^0.0.17",
+    "@react-email/text": "^0.1.6",
+    "mailchecker": "^6.0.12",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "catalog:",
+    "@react-email/preview-server": "5.2.1",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react-email": "^5.2.1",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md", "CONVENTIONS.md"],
+  "mcp": {
+    "mcp-pointer": {
+      "type": "local",
+      "command": ["bunx", "@mcp-pointer/server@latest", "start"],
+      "enabled": false
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [".devcontainer/scripts/chrome-devtools-mcp.sh"]
+    }
+  }
+}

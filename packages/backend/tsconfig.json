@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["es2024"],
+    "types": ["@cloudflare/workers-types", "@cloudflare/vitest-pool-workers"],
+    "paths": {
+      "#db/*": ["./src/db/*"],
+      "#features/*": ["./src/features/*"],
+      "#lib/*": ["./src/lib/*"]
+    }
+  },
+  "exclude": ["dist"]
+}

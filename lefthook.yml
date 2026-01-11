@@ -1,0 +1,21 @@
+pre-commit:
+  jobs:
+    - run: bun x ultracite fix
+      glob: 
+        - "*.js"
+        - "*.jsx"
+        - "*.ts"
+        - "*.tsx"
+        - "*.json"
+        - "*.jsonc"
+        - "*.css"
+      stage_fixed: true
+    - run: bun run typecheck
+      glob:
+        - "*.ts"
+        - "*.tsx"
+
+commit-msg:
+  commands:
+    lint:
+      run: bunx commitlint --edit {1}

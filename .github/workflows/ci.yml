@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.vscode/**'
+      - '.devcontainer/**'
+      - '.cursor/**'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.vscode/**'
+      - '.devcontainer/**'
+      - '.cursor/**'
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Skip if:
+    # - Push to main from a merge commit (PR already validated)
+    # - Dependabot PR (will run on merge to main instead)
+    # - CI disabled - only deploy runs
+    if: false
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: ${{ github.event.repository.name }}
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+
+      - name: Lint
+        run: bun biome ci .
+
+      - name: Type Check
+        run: bun run typecheck
+
+      - name: Run database migrations
+        run: bun run db:migrate
+        working-directory: packages/backend
+
+      - name: Build backend for tests
+        run: bun run --filter=@cutsheet/backend build:test
+
+      - name: Test
+        run: bun run test
+        env:
+          CI: true
