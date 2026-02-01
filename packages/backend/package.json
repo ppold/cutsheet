@@ -49,7 +49,7 @@
     "@cloudflare/ai-chat": "catalog:",
     "@cutsheet/core": "workspace:*",
     "@cutsheet/email": "workspace:*",
-    "@logtape/logtape": "^1.3.6",
+    "@logtape/logtape": "^2.0.2",
     "@orpc/contract": "catalog:",
     "@orpc/experimental-ratelimit": "catalog:",
     "@orpc/openapi": "catalog:",
