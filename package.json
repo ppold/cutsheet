@@ -66,7 +66,7 @@
     "libsodium-wrappers": "0.8.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.11",
+    "@biomejs/biome": "2.4.4",
     "@cloudflare/vite-plugin": "^1.20.0",
     "@commitlint/cli": "^20.2.0",
     "@commitlint/config-conventional": "^20.2.0",
@@ -80,7 +80,7 @@
     "lefthook": "^2.0.12",
     "turbo": "^2.7.1",
     "typescript": "catalog:",
-    "ultracite": "7.0.11",
+    "ultracite": "7.2.4",
     "vitest": "catalog:"
   }
 }
