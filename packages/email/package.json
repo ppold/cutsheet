@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@cutsheet/design-tokens": "workspace:*",
-    "@react-email/body": "^0.2.1",
+    "@react-email/body": "^0.3.0",
     "@react-email/button": "^0.2.1",
     "@react-email/container": "^0.0.16",
     "@react-email/head": "^0.0.13",
@@ -29,7 +29,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "catalog:",
-    "@react-email/preview-server": "5.2.1",
+    "@react-email/preview-server": "5.2.10",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "react-email": "^5.2.1",
